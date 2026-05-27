@@ -1,0 +1,95 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🐳 Docker: Up",
+      "type": "shell",
+      "command": "docker compose up -d",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🐳 Docker: Down",
+      "type": "shell",
+      "command": "docker compose down",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🐳 Docker: Build (no cache)",
+      "type": "shell",
+      "command": "docker compose build --no-cache",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🐳 Docker: Logs",
+      "type": "shell",
+      "command": "docker compose logs -f",
+      "group": "build",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "⚙️ Laravel: Migrate",
+      "type": "shell",
+      "command": "docker compose exec backend php artisan migrate",
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "⚙️ Laravel: Migrate Fresh + Seed",
+      "type": "shell",
+      "command": "docker compose exec backend php artisan migrate:fresh --seed",
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "⚙️ Laravel: Test",
+      "type": "shell",
+      "command": "docker compose exec backend php artisan test",
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": ["$phpunit"]
+    },
+    {
+      "label": "⚙️ Laravel: Tinker",
+      "type": "shell",
+      "command": "docker compose exec backend php artisan tinker",
+      "group": "none",
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🎨 Frontend: Dev Server",
+      "type": "shell",
+      "command": "docker compose exec frontend npm run dev",
+      "group": "build",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🎨 Frontend: Build",
+      "type": "shell",
+      "command": "docker compose exec frontend npm run build",
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "🎨 Frontend: Type Check",
+      "type": "shell",
+      "command": "docker compose exec frontend npx tsc --noEmit",
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": ["$tsc"]
+    }
+  ]
+}
